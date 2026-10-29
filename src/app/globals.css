@@ -59,7 +59,7 @@ select, input, textarea, button {
 }
 
 .card-item .inner-body {
-  /* background-image: url("../images/section-2-bg-item.svg"); */
+  background-image: url("/assets/images/section-2-bg-item.svg");
   background-size: 100% auto;
   background-repeat: no-repeat;
   background-position: top left;
