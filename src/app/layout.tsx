@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Header } from "./components/header/Header";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -10,6 +11,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi">
       <body>
+        <Header />
+        
         {children}
       </body>
     </html>
