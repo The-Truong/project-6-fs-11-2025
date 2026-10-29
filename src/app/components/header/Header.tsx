@@ -1,9 +1,12 @@
+"use client"
 import Link from "next/link"
 import { FaBars } from "react-icons/fa6"
 import { HeaderMenu } from "./HeaderMenu"
 import { HeaderAccount } from "./HeaderAccount"
+import { useState } from "react"
 
 export const Header = () => {
+  const [openMenu, setOpenMenu] = useState(false);
   return (
     <>
       <header className="bg-[#000071] py-[15px]">
@@ -12,9 +15,9 @@ export const Header = () => {
             <Link href="" className="font-[800] sm:text-[28px] text-[20px] text-white lg:flex-none flex-1">
               28.ITJobs
             </Link>
-            <HeaderMenu />
+            <HeaderMenu openMenu={openMenu} />
             <HeaderAccount />
-            <button className="text-white text-[22px] lg:hidden block ml-[12px] cursor-pointer">
+            <button onClick={() => setOpenMenu(!openMenu)} className="text-white text-[22px] lg:hidden block ml-[12px] cursor-pointer">
               <FaBars />
             </button>
           </div>

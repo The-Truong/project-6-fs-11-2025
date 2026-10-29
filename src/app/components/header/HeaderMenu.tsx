@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { FaAngleDown, FaAngleRight } from "react-icons/fa6"
 
-export const HeaderMenu = () => {
+export const HeaderMenu = (props: { openMenu: boolean}) => {
+  const { openMenu } = props;
   const menuList = [
     {
       name: "Việc làm IT",
@@ -49,14 +50,14 @@ export const HeaderMenu = () => {
 
   return (
     <>
-      <nav className="lg:block hidden">
-        <ul className="flex gap-x-[30px]">
+      <nav className={"lg:block " + (openMenu ? "fixed top-0 left-0 w-[280px] h-full bg-[#000065]" : "hidden") }>
+        <ul className="flex gap-x-[30px] lg:flex-row flex-col">
           {menuList.map((menu, index) => {
             const hasChildren = menu.children && menu.children.length > 0;
             return (
               <li 
                 key={index} 
-                className={`inline-flex gap-x-[8px] items-center relative ${hasChildren ? "group/sub-1" : ""}`}
+                className={`inline-flex gap-x-[8px] items-center relative ${hasChildren ? "group/sub-1" : ""} lg:p-0 p-[10px] flex-wrap`}
               >
                 <Link href={menu.link} className="font-[600] text-[16px] text-white">
                   {menu.name}
@@ -65,7 +66,7 @@ export const HeaderMenu = () => {
 
                 {/* Render Cấp 2 */}
                 {hasChildren && (
-                  <ul className="w-[280px] bg-[#000065] rounded-[4px] absolute top-[100%] left-0 group-hover/sub-1:block hidden shadow-lg">
+                  <ul className="w-[280px] bg-[#000065] rounded-[4px] lg:absolute top-[100%] left-0 group-hover/sub-1:block hidden shadow-lg mt-[10px]">
                     {menu.children.map((child, childIndex) => {
                       const hasSubChildren = child.children && child.children.length > 0;
                       return (
