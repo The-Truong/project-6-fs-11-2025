@@ -66,7 +66,7 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
 
                 {/* Render Cấp 2 */}
                 {hasChildren && (
-                  <ul className="w-[280px] bg-[#000065] rounded-[4px] lg:absolute top-[100%] left-0 group-hover/sub-1:block hidden shadow-lg mt-[10px]">
+                  <ul className="w-[280px] bg-[#000065] rounded-[4px] lg:absolute top-[100%] left-0 group-hover/sub-1:block hidden shadow-lg lg:mt-[0px] mt-[10px]">
                     {menu.children.map((child, childIndex) => {
                       const hasSubChildren = child.children && child.children.length > 0;
                       return (
