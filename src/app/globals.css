@@ -75,3 +75,7 @@ select, input, textarea, button {
   box-shadow: 0px 4px 20px 0px #0000000F;
 }
 /* end filter */
+
+.just-validate-error-label {
+  font-size: 13px;
+}
