@@ -42,6 +42,7 @@ export default function Page () {
             "Content-type": "application/json",
           },
           body: JSON.stringify(dataFinal),
+          credentials: "include" //giữ và gửi được cookie
         })
           .then(res => res.json())
           .then(data => {
