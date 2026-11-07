@@ -134,6 +134,7 @@ export default function Page () {
                     type="text"
                     id="fullName"
                     name="fullName"
+                    autoComplete="username"
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>

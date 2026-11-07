@@ -42,8 +42,8 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
       name: "Nhà Tuyển Dụng",
       link: "#",
       children: [
-        { name: "Đăng Nhập", link: "#" },
-        { name: "Đăng Ký", link: "#" },
+        { name: "Đăng Nhập", link: "/company/login" },
+        { name: "Đăng Ký", link: "/company/register" },
       ]
     }
   ]
