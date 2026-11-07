@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 export const useAuth = () => {
   const [isLogin, setIsLogin] = useState(false);
   const [infoUser, setInforUser] = useState<any>(null);
+  const [infoCompany, setInforCompany] = useState<any>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -17,7 +18,14 @@ export const useAuth = () => {
       }
       if(data.code == "success"){
         setIsLogin(true);
-        setInforUser(data.infoUser);
+        if(data.infoUser){
+          setInforUser(data.infoUser);
+          setInforCompany(null);
+        } 
+        if(data.infoCompany){
+          setInforCompany(data.infoCompany);
+          setInforUser(null);
+        } 
       }
     })
     .catch((error) => {
@@ -27,6 +35,7 @@ export const useAuth = () => {
 
   return {
     isLogin: isLogin,
-    infoUser: infoUser
+    infoUser: infoUser,
+    infoCompany: infoCompany
   };
 }
