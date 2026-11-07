@@ -1,4 +1,68 @@
+"use client"
+import JustValidate from 'just-validate';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { toast } from 'sonner';
+
 export default function Page () {
+  const router = useRouter();
+    
+  useEffect(() => {
+    const validator = new JustValidate('#loginForm');
+
+    validator
+      .addField('#email', [
+        {
+          rule: 'required',
+          errorMessage: 'Vui lòng nhập email!',
+        },
+        {
+          rule: 'email',
+          errorMessage: 'Email không đúng định dạng!',
+        },
+      ])
+      .addField('#password', [
+        {
+          rule: 'required',
+          errorMessage: 'Vui lòng nhập mật khẩu!',
+        }
+      ])
+      .onSuccess((event: any) => {
+        const email = event.target.email.value;
+        const password = event.target.password.value;
+        
+        const dataFinal = {
+          email: email,
+          password: password
+        }
+
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/login`, {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify(dataFinal),
+          credentials: "include" //giữ và gửi được cookie
+        })
+          .then(res => res.json())
+          .then(data => {
+            if(data.code == "error"){
+              toast.error(data.message);
+            }
+            if(data.code == "success"){
+              //in ra thông báo thành công
+              toast.success(data.message);
+              //chuyển hướng sang trang chủ
+              router.push("/");
+            }
+          })
+          .catch((error) => {
+            toast.error("Hệ thống có lỗi! Vui lòng thử lại sau");
+            console.log("error: ", error);
+          })
+      })
+  },[])
+  
   return (
     <>
       {/* section 4 */}
@@ -9,7 +73,7 @@ export default function Page () {
               <h2 className="font-[700] text-[20px] text-[#000000] mb-[20px] text-center">
                 Đăng nhập (Nhà tuyển dụng)
               </h2>
-              <form action="" className="grid gap-y-[15px]">
+              <form id="loginForm" className="grid gap-y-[15px]">
                 <div className="">
                   <label
                     htmlFor="email"
@@ -20,19 +84,23 @@ export default function Page () {
                   <input
                     type="email"
                     id="email"
+                    name="email"
+                    autoComplete="email"
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>
                 <div className="">
                   <label
-                    htmlFor=""
+                    htmlFor="password"
                     className="font-[500] text-[14px] text-black block mb-[5px]"
                   >
                     Mật khẩu *
                   </label>
                   <input
                     type="password"
-                    id=""
+                    id="password"
+                    name="password"
+                    autoComplete="current-password"
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>
