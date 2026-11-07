@@ -36,7 +36,7 @@ export const HeaderAccount = (props: {
     },
     {
       name: "Đăng xuất",
-      link: "#",
+      link: "/logout",
     }
   ]
   return(
