@@ -79,3 +79,27 @@ select, input, textarea, button {
 .just-validate-error-label {
   font-size: 13px;
 }
+
+/* filepond */
+.filepond--credits {
+  display: none;
+}
+
+.filepond--drop-label.filepond--drop-label label {
+  font-size: 50px;
+  font-weight: 200;
+}
+
+.filepond--file-action-button {
+  background-color: #ff00008d;
+}
+
+.filepond--root {
+  width: 150px;
+  height: 150px;
+}
+
+.filepond--root .filepond--drop-label {
+  height: 150px;
+}
+/* end filepond */
