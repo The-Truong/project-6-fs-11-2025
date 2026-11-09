@@ -9,6 +9,17 @@ export default function Page () {
   const { infoCompany } = useAuth();
   const [logos, setLogos] = useState<any>([]);
   const [isValid, setIsValid] = useState(false);
+  const [cityList, setCityList] = useState<any>([]);
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/city/list`)
+    .then(res => res.json())
+    .then(data => {
+      if(data.code == "success") {
+        setCityList(data.cityList);
+      }
+    })
+  },[])
+
   useEffect(() => {
     if(infoCompany) {
       // hiển thị avatar mặc định
@@ -152,21 +163,18 @@ export default function Page () {
                 >
                   Thành phố
                 </label>
-                <select
-                  name="city"
-                  id="city"
-                  className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-                >
-                  <option value="" className="">
-                    Bắc Ninh
-                  </option>
-                  <option value="" className="">
-                    Hà Nội
-                  </option>
-                  <option value="" className="">
-                    Hồ Chí Minh
-                  </option>
-                </select>
+                {cityList.length > 0 && (
+                  <select
+                    name="city"
+                    id="city"
+                    defaultValue={infoCompany.city}
+                    className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+                  >
+                    {cityList.map((item: any) => (
+                      <option key={item._id} value={item._id}>{item.name}</option>
+                    ))}
+                  </select>
+                )}
               </div>
               <div className="">
                 <label
