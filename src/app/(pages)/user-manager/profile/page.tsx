@@ -4,13 +4,6 @@ import JustValidate from "just-validate";
 import { useEffect, useState } from "react"
 import { toast } from "sonner";
 import { UploadFilePond } from "@/app/components/upload/UploadFilePond";
-// import { FilePond, registerPlugin } from 'react-filepond';
-// import 'filepond/dist/filepond.min.css';
-// import FilePondPluginFileValidateType from 'filepond-plugin-file-validate-type';
-// import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
-// import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
-
-// registerPlugin(FilePondPluginFileValidateType, FilePondPluginImagePreview);
 
 export default function Page () {
   const { infoUser } = useAuth();
@@ -126,6 +119,7 @@ export default function Page () {
                     id="fullName"
                     name="fullName"
                     defaultValue={infoUser.fullName}
+                    autoComplete="username"
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>
@@ -155,6 +149,7 @@ export default function Page () {
                     id="email"
                     name="email"
                     defaultValue={infoUser.email}
+                    autoComplete="email"
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>

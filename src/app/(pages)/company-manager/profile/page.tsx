@@ -1,7 +1,110 @@
+"use client"
+import { useAuth } from "@/hooks/useAuth";
+import JustValidate from "just-validate";
+import { useEffect, useState } from "react"
+import { toast } from "sonner";
+import { UploadFilePond } from "@/app/components/upload/UploadFilePond";
+
 export default function Page () {
+  const { infoCompany } = useAuth();
+  const [logos, setLogos] = useState<any>([]);
+  const [isValid, setIsValid] = useState(false);
+  useEffect(() => {
+    if(infoCompany) {
+      // hiển thị avatar mặc định
+      if(infoCompany.logo) {
+        setLogos([
+          {
+          source: infoCompany.logo,
+          }
+        ])
+      }
+
+      // validate dữ liệu
+      const validator = new JustValidate('#profileForm');
+
+      validator
+        .addField('#companyName', [
+          {
+            rule: 'required',
+            errorMessage: 'Vui lòng nhập họ tên!',
+          },
+          {
+            rule: 'maxLength',
+            value: 200,
+            errorMessage: 'Họ tên không được vượt quá 200 ký tự!',
+          },
+        ])
+        .addField('#email', [
+          {
+            rule: 'required',
+            errorMessage: 'Vui lòng nhập email!',
+          },
+          {
+            rule: 'email',
+            errorMessage: 'Email không đúng định dạng!',
+          },
+        ])
+        .onFail(() => {
+          setIsValid(false);
+        })
+        .onSuccess(() => {
+          setIsValid(true);
+        })
+    }
+    
+  },[infoCompany])
+  
+  const handleSubmit = (event: any) => {
+    event.preventDefault(); // ngăn chặn hành vi load lại trang
+    if(isValid) {
+      const companyName = event.target.companyName.value;
+      const logo = logos.length > 0 ? logos[0].file : null;
+      const city = event.target.city.value;
+      const address = event.target.address.value;
+      const companyModel = event.target.companyModel.value;
+      const companyEmployees = event.target.companyEmployees.value;
+      const workingTime = event.target.workingTime.value;
+      const workOverTime = event.target.workOverTime.value;
+      const email = event.target.email.value;
+      const phone = event.target.phone.value;
+      const description = event.target.description.value;
+      
+      // tạo formdata
+      const formData = new FormData();
+      formData.append("companyName", companyName);
+      formData.append("logo", logo);
+      formData.append("city", city);
+      formData.append("address", address);
+      formData.append("companyModel", companyModel);
+      formData.append("companyEmployees", companyEmployees);
+      formData.append("workingTime", workingTime);
+      formData.append("workOverTime", workOverTime);
+      formData.append("email", email);
+      formData.append("phone", phone);
+      formData.append("description", description);
+
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/profile`, {
+        method: "PATCH",
+        body: formData,
+        credentials: "include"
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+        }
+      })
+    }
+  }
+
   return (
     <>
       {/* thông tin công ty */}
+      {infoCompany && (<>
       <div className="py-[60px]">
         <div className="contain">
           <div className="bg-white border-[1px] border-[#DEDEDE] rounded-[8px] p-[20px]">
@@ -9,7 +112,8 @@ export default function Page () {
               Thông tin công ty
             </h1>
             <form
-              action=""
+              id="profileForm"
+              onSubmit={handleSubmit}
               className="grid sm:grid-cols-2 gap-y-[15px] gap-x-[20px]"
             >
               <div className="sm:col-span-2">
@@ -22,6 +126,9 @@ export default function Page () {
                 <input
                   type="text"
                   id="companyName"
+                  name="companyName"
+                  defaultValue={infoCompany.companyName}
+                  autoComplete="username"
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
@@ -32,23 +139,22 @@ export default function Page () {
                 >
                   Logo
                 </label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  id="fileImage"
-                  className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-                />
+                <UploadFilePond 
+                    files={logos} 
+                    setFiles={setLogos} 
+                    name="logo" 
+                  />
               </div>
               <div className="">
                 <label
-                  htmlFor=""
+                  htmlFor="city"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Thành phố
                 </label>
                 <select
-                  name=""
-                  id=""
+                  name="city"
+                  id="city"
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 >
                   <option value="" className="">
@@ -72,58 +178,68 @@ export default function Page () {
                 <input
                   type="text"
                   id="address"
+                  name="address"
+                  defaultValue={infoCompany.address}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
               <div className="">
                 <label
-                  htmlFor=""
+                  htmlFor="companyModel"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Mô hình công ty
                 </label>
                 <input
                   type="text"
-                  id=""
+                  id="companyModel"
+                  name="companyModel"
+                  defaultValue={infoCompany.companyModel}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
               <div className="">
                 <label
-                  htmlFor=""
+                  htmlFor="companyEmployees"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Quy mô công ty
                 </label>
                 <input
                   type="text"
-                  id=""
+                  id="companyEmployees"
+                  name="companyEmployees"
+                  defaultValue={infoCompany.companyEmployees}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
               <div className="">
                 <label
-                  htmlFor="timeIn"
+                  htmlFor="workingTime"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Thời gian làm việc
                 </label>
                 <input
                   type="text"
-                  id="timeIn"
+                  id="workingTime"
+                  name="workingTime"
+                  defaultValue={infoCompany.workingTime}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
               <div className="">
                 <label
-                  htmlFor="timeOut"
+                  htmlFor="workOverTime"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Làm việc ngoài giờ
                 </label>
                 <input
                   type="text"
-                  id="timeOut"
+                  id="workOverTime"
+                  name="workOverTime"
+                  defaultValue={infoCompany.workOverTime}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
@@ -137,6 +253,9 @@ export default function Page () {
                 <input
                   type="email"
                   id="email"
+                  name="email"
+                  defaultValue={infoCompany.email}
+                  autoComplete="email"
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
@@ -150,20 +269,23 @@ export default function Page () {
                 <input
                   type="text"
                   id="phone"
+                  name="phone"
+                  defaultValue={infoCompany.phone}
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 />
               </div>
               <div className="sm:col-span-2">
                 <label
-                  htmlFor="describe"
+                  htmlFor="description"
                   className="font-[500] text-[14px] text-black block mb-[5px]"
                 >
                   Mô tả chi tiết
                 </label>
                 <textarea
-                  id="describe"
+                  id="description"
+                  name="description"
                   className="w-full h-[350px] px-[20px] py-[14px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-                  defaultValue={""}
+                  defaultValue={infoCompany.description}
                 />
               </div>
               <div className="sm:col-span-2">
@@ -175,6 +297,7 @@ export default function Page () {
           </div>
         </div>
       </div>
+      </>)}
       {/* hết thông tin công ty */}
     </>
   )
