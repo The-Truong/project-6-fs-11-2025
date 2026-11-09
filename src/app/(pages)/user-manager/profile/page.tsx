@@ -3,13 +3,14 @@ import { useAuth } from "@/hooks/useAuth";
 import JustValidate from "just-validate";
 import { useEffect, useState } from "react"
 import { toast } from "sonner";
-import { FilePond, registerPlugin } from 'react-filepond';
-import 'filepond/dist/filepond.min.css';
-import FilePondPluginFileValidateType from 'filepond-plugin-file-validate-type';
-import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
-import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
+import { UploadFilePond } from "@/app/components/upload/UploadFilePond";
+// import { FilePond, registerPlugin } from 'react-filepond';
+// import 'filepond/dist/filepond.min.css';
+// import FilePondPluginFileValidateType from 'filepond-plugin-file-validate-type';
+// import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
+// import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
 
-registerPlugin(FilePondPluginFileValidateType, FilePondPluginImagePreview);
+// registerPlugin(FilePondPluginFileValidateType, FilePondPluginImagePreview);
 
 export default function Page () {
   const { infoUser } = useAuth();
@@ -63,15 +64,24 @@ export default function Page () {
       const email = event.target.email.value;
       const phone = event.target.phone.value;
       const avatar = avatars.length > 0 ? avatars[0].file : null;
-      const dataFinal = {
-        fullName: fullName,
-        email: email,
-        phone: phone,
-        avatar: avatar
-      }
-      console.log(dataFinal)
-    }
+      
+      // tạo formdata
+      const formData = new FormData();
+      formData.append("fullName", fullName);
+      formData.append("email", email);
+      formData.append("phone", phone);
+      formData.append("avatar", avatar);
 
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/profile`, {
+        method: "PATCH",
+        body: formData,
+        credentials: "include"
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data)
+      })
+    }
   }
 
   return (
@@ -111,7 +121,12 @@ export default function Page () {
                   >
                     Avatar
                   </label>
-                  <FilePond labelIdle="+" name="avatar" acceptedFileTypes={['image/*']} files={avatars} onupdatefiles={setAvatars}/>
+                  {/* <FilePond labelIdle="+" name="avatar" acceptedFileTypes={['image/*']} files={avatars} onupdatefiles={setAvatars}/> */}
+                  <UploadFilePond 
+                    files={avatars} 
+                    setFiles={setAvatars} 
+                    name="avatar" 
+                  />
                 </div>
                 <div className="">
                   <label
