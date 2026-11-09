@@ -18,6 +18,16 @@ export default function Page () {
   const [isValid, setIsValid] = useState(false);
   useEffect(() => {
     if(infoUser) {
+      // hiển thị avatar mặc định
+      if(infoUser.avatar) {
+        setAvatars([
+          {
+          source: infoUser.avatar,
+          }
+        ])
+      }
+
+      // validate dữ liệu
       const validator = new JustValidate('#profileForm');
 
       validator
@@ -79,7 +89,12 @@ export default function Page () {
       })
       .then(res => res.json())
       .then(data => {
-        console.log(data)
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+        }
       })
     }
   }
@@ -154,6 +169,7 @@ export default function Page () {
                     type="text"
                     id="phone"
                     name="phone"
+                    defaultValue={infoUser.phone}
                     className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                   />
                 </div>
