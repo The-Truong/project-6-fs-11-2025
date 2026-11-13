@@ -1,15 +1,18 @@
 "use client"
 import { useAuth } from "@/hooks/useAuth";
 import JustValidate from "just-validate";
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner";
 import { UploadFilePond } from "@/app/components/upload/UploadFilePond";
+import { EditorMCE } from "@/app/components/editor/EditorMCE";
 
 export default function Page () {
   const { infoCompany } = useAuth();
   const [logos, setLogos] = useState<any>([]);
   const [isValid, setIsValid] = useState(false);
   const [cityList, setCityList] = useState<any>([]);
+  const editorRef = useRef<any>(null);
+
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/city/list`)
     .then(res => res.json())
@@ -79,8 +82,7 @@ export default function Page () {
       const workOverTime = event.target.workOverTime.value;
       const email = event.target.email.value;
       const phone = event.target.phone.value;
-      const description = event.target.description.value;
-      
+      const description = editorRef.current ? editorRef.current.getContent() : '';
       // tạo formdata
       const formData = new FormData();
       formData.append("companyName", companyName);
@@ -289,11 +291,9 @@ export default function Page () {
                 >
                   Mô tả chi tiết
                 </label>
-                <textarea
-                  id="description"
-                  name="description"
-                  className="w-full h-[350px] px-[20px] py-[14px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-                  defaultValue={infoCompany.description}
+                <EditorMCE
+                  value={infoCompany.description}
+                  editorRef={editorRef}
                 />
               </div>
               <div className="sm:col-span-2">

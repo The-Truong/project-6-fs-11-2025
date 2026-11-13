@@ -50,7 +50,7 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
 
   return (
     <>
-      <nav className={"lg:block " + (openMenu ? "fixed top-0 left-0 w-[280px] h-full bg-[#000065]" : "hidden") }>
+      <nav className={"lg:block " + (openMenu ? "fixed top-0 left-0 w-[280px] h-full bg-[#000065] z-999" : "hidden") }>
         <ul className="flex gap-x-[30px] lg:flex-row flex-col">
           {menuList.map((menu, index) => {
             const hasChildren = menu.children && menu.children.length > 0;
