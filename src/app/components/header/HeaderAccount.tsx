@@ -10,15 +10,15 @@ export const HeaderAccount = (props: {
   const companyName = [
     {
       name: "Thông tin công ty",
-      link: "/company-manager/profile",
+      link: "/company-manage/profile",
     },
     {
       name: "Quản lý công việc",
-      link: "/company-manager/job/list",
+      link: "/company-manage/job/list",
     },
     {
       name: "Quản lý CV",
-      link: "/company-manager/cv/list",
+      link: "/company-manage/cv/list",
     },
     {
       name: "Đăng xuất",
@@ -29,11 +29,11 @@ export const HeaderAccount = (props: {
   const userMenu = [
     {
       name: "Thông tin cá nhân",
-      link: "/user-manager/profile",
+      link: "/user-manage/profile",
     },
     {
       name: "Quản lý CV đã gửi",
-      link: "/user-manager/cv/list",
+      link: "/user-manage/cv/list",
     },
     {
       name: "Đăng xuất",
@@ -46,7 +46,7 @@ export const HeaderAccount = (props: {
         {isLogin ? (<>
           {infoUser && (<>
             {/* đã đăng nhập vào user*/}
-            <Link href="/user-manager/profile" className="">
+            <Link href="/user-manage/profile" className="">
               {infoUser.fullName}
             </Link>
             <ul className="w-[180px] bg-[#000065] rounded-[4px] absolute top-[100%] right-0 group-hover/sub-1:block hidden">
@@ -62,7 +62,7 @@ export const HeaderAccount = (props: {
           
           {infoCompany && (<>
             {/* đã đăng nhập vào company*/}
-            <Link href="/company-manager/profile" className="">
+            <Link href="/company-manage/profile" className="">
               {infoCompany.companyName}
             </Link>
             <ul className="w-[180px] bg-[#000065] rounded-[4px] absolute top-[100%] right-0 group-hover/sub-1:block hidden">
