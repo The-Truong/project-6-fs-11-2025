@@ -5,7 +5,7 @@ import JustValidate from "just-validate";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-
+import { positionList, workingFormList } from "@/config/variable";
 
 export default function Page () {
   const editorRef = useRef<any>(null);
@@ -180,12 +180,9 @@ export default function Page () {
                   id="position"
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 >
-                  <option value="intern">Intern</option>
-                  <option value="fresher">Fresher</option>
-                  <option value="junior">Junior</option>
-                  <option value="middle">Middle</option>
-                  <option value="senior">Senior</option>
-                  <option value="manager">Manager</option>
+                  {positionList.map((item, index) => (
+                    <option value={item.value} key={index}>{item.label}</option>
+                  ))}
                 </select>
               </div>
               <div className="">
@@ -200,10 +197,9 @@ export default function Page () {
                   id="workingForm"
                   className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
                 >
-                  <option value="">Hình thức làm việc</option>
-                  <option value="office">Tại văn phòng</option>
-                  <option value="remote">Làm từ xa</option>
-                  <option value="flexible">Linh hoạt</option>
+                  {workingFormList.map((item, index) => (
+                    <option value={item.value} key={index}>{item.label}</option>
+                  ))}
                 </select>
               </div>
               <div className="sm:col-span-2">
