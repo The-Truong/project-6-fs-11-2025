@@ -3,12 +3,14 @@ import { Editor } from "@tinymce/tinymce-react"
 export const EditorMCE = (props : {
   value?: string,
   editorRef: any,
+  id?: string,
 }) => {
 
-  const { value = "", editorRef } = props;
+  const { value = "", editorRef, id = "" } = props;
   return (
     <>
       <Editor
+        id={id}
         apiKey={process.env.NEXT_PUBLIC_API_TINY}
         init={{
           plugins: ["anchor", "link", "charmap", "code", "codesample", "emoticons", "image", "insertdatetime", "lists", "advlist", "fullscreen", "media", "preview", "quickbars", "searchreplace", "table", "wordcount"],

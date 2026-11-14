@@ -102,4 +102,13 @@ select, input, textarea, button {
 .filepond--root .filepond--drop-label {
   height: 150px;
 }
+
+.upload-multi.filepond--root {
+  width: auto;
+  height: auto;
+}
+
+.upload-multi.filepond--root .filepond--drop-label {
+  height: auto;
+}
 /* end filepond */

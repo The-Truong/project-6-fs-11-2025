@@ -15,6 +15,10 @@ interface UploadFilePondProps {
   name?: string;
   labelIdle?: string;
   acceptedFileTypes?: string[];
+  allowMultiple?: boolean; // Thêm prop allowMultiple
+  maxFiles?: number | null; // Thêm prop maxFiles
+  className?: string;
+  allowReorder?: boolean;
 }
 
 export const UploadFilePond = (props : UploadFilePondProps) => {
@@ -23,16 +27,23 @@ export const UploadFilePond = (props : UploadFilePondProps) => {
     setFiles,
     name = "avatar",
     labelIdle = "+",
-    acceptedFileTypes = ['image/*']
+    acceptedFileTypes = ['image/*'],
+    allowMultiple = false, // Mặc định không cho phép chọn nhiều file
+    maxFiles = null, // Giới hạn số lượng file tối đa
+    className = "",
+    allowReorder = false, // Mặc định không cho phép sắp xếp lại file
   } = props;
   return (
     <FilePond
       files={files}
       onupdatefiles={setFiles}
-      allowMultiple={false} // Chỉnh true nếu muốn chọn nhiều file
+      allowMultiple={allowMultiple} // Chỉnh true nếu muốn chọn nhiều file
       name={name}
       labelIdle={labelIdle}
       acceptedFileTypes={acceptedFileTypes}
+      maxFiles={maxFiles}
+      className={className}
+      allowReorder={allowReorder}
     />
   );
 }

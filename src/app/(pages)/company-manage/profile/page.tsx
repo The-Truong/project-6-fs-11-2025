@@ -153,10 +153,10 @@ export default function Page () {
                   Logo
                 </label>
                 <UploadFilePond 
-                    files={logos} 
-                    setFiles={setLogos} 
-                    name="logo" 
-                  />
+                  files={logos} 
+                  setFiles={setLogos} 
+                  name="logo" 
+                />
               </div>
               <div className="">
                 <label
@@ -294,10 +294,11 @@ export default function Page () {
                 <EditorMCE
                   value={infoCompany.description}
                   editorRef={editorRef}
+                  id="description"
                 />
               </div>
               <div className="sm:col-span-2">
-                <button className="bg-[#0088FF] rounded-[4px] inline-flex items-center justify-center font-[700] text-[16px] text-white h-[48px] px-[20px]">
+                <button className="bg-[#0088FF] rounded-[4px] inline-flex items-center justify-center font-[700] text-[16px] text-white h-[48px] px-[20px] cursor-pointer">
                   Cập nhật
                 </button>
               </div>

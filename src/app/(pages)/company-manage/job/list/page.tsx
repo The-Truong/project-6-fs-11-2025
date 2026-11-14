@@ -12,8 +12,8 @@ export default function Page () {
               Quản lý công việc
             </h1>
             <Link
-              href=""
-              className="font-[400] text-[14px] text-white py-[8px] px-[20px] bg-[#0088FF] rounded-[4px]"
+              href="/company-manage/job/create"
+              className="font-[400] text-[14px] text-white py-[8px] px-[20px] bg-[#0088FF] rounded-[4px] cursor-pointer"
             >
               Thêm mới
             </Link>
