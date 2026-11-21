@@ -11,10 +11,10 @@ import { toast } from "sonner";
 function JobManagerContent() {
   const [jobList, setJobList] = useState([]);
   const [pagination, setPagination] = useState<any>(null);
-  
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  
+  const [count, setCount] = useState(0);
+
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list?page=${page}`, {
         credentials: "include"
@@ -29,8 +29,28 @@ function JobManagerContent() {
           setPagination(data.pagination);
         }
       })
-  }, [page])
+  }, [page, count])
   
+  const handleDelete = (id: string) => {
+    const isConfirm = confirm("Bạn có chắc chắn muốn xóa công việc này không?");
+    if(isConfirm) {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/delete/${id}`, {
+        method: "DELETE",
+        credentials: "include" // gửi kèm cookie
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+          setCount(count + 1);
+        }
+      })
+    }
+  }
+
   return (
     <div className="py-[60px]">
       <div className="contain">
@@ -80,12 +100,12 @@ function JobManagerContent() {
                     >
                       Sửa
                     </Link>
-                    <Link
-                      href="#"
+                    <button
+                      onClick={() => handleDelete(item.id)}
                       className="inline-block font-[400] text-[14px] text-white bg-[#FF0000] py-[8px] px-[20px] rounded-[4px]"
                     >
                       Xóa
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </div>
