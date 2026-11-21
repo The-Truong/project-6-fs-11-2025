@@ -18,7 +18,10 @@ export const Header = () => {
             <Link href="/" className="font-[800] sm:text-[28px] text-[20px] text-white lg:flex-none flex-1">
               28.ITJobs
             </Link>
-            <HeaderMenu openMenu={openMenu} />
+            <HeaderMenu 
+              openMenu={openMenu}
+              isLogin={isLogin}  
+            />
             <HeaderAccount 
               isLogin={isLogin} 
               infoUser={infoUser} 

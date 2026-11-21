@@ -1,8 +1,11 @@
 import Link from "next/link"
 import { FaAngleDown, FaAngleRight } from "react-icons/fa6"
 
-export const HeaderMenu = (props: { openMenu: boolean}) => {
-  const { openMenu } = props;
+export const HeaderMenu = (props: { 
+  openMenu: boolean,
+  isLogin: boolean
+}) => {
+  const { openMenu, isLogin } = props;
   const menuList = [
     {
       name: "Việc làm IT",
@@ -12,20 +15,21 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
           name: "Việc làm IT theo kỹ năng",
           link: "#",
           children: [
-            { name: "Reactjs", link: "#" },
-            { name: "Nodejs", link: "#" },
-            { name: "Javascript", link: "#" },
-            { name: "HTML5", link: "#" },
-            { name: "CSS3", link: "#" },
+            { name: "Reactjs", link: "/search?language=ReactJS" },
+            { name: "Nodejs", link: "/search?language=NodeJS" },
+            { name: "Javascript", link: "/search?language=JavaScript" },
+            { name: "HTML5", link: "/search?language=HTML5" },
+            { name: "CSS3", link: "/search?language=CSS3" },
           ]
-        },
-        {
-          name: "Việc làm IT theo công ty",
-          link: "#",
         },
         {
           name: "Việc làm IT theo thành phố",
           link: "#",
+          children: [
+            { name: "Hà Nội", link: "/search?city=Hà Nội" },
+            { name: "TP. Hồ Chí Minh", link: "/search?city=TP. Hồ Chí Minh" },
+            { name: "Đà Nẵng", link: "/search?city=Đà Nẵng" },
+          ]
         },
       ]
     },
@@ -33,14 +37,16 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
       name: "Top Công Ty IT",
       link: "#",
       children: [
-        { name: "FPT Software", link: "#" },
-        { name: "Techcombank", link: "#" },
-        { name: "MB Bank", link: "#" },
+        { name: "FPT Software", link: "/search?company=FPT Software" },
+        { name: "Techcombank", link: "/search?company=Techcombank" },
+        { name: "MB Bank", link: "/search?company=MB Bank" },
+        { name: "ABC.LTD", link: "/search?company=ABC.LTD" },
       ]
     },
     {
       name: "Nhà Tuyển Dụng",
-      link: "#",
+      link: "/company/login",
+      isLogin: false,
       children: [
         { name: "Đăng Nhập", link: "/company/login" },
         { name: "Đăng Ký", link: "/company/register" },
@@ -57,7 +63,7 @@ export const HeaderMenu = (props: { openMenu: boolean}) => {
             return (
               <li 
                 key={index} 
-                className={`inline-flex gap-x-[8px] items-center relative ${hasChildren ? "group/sub-1" : ""} lg:p-0 p-[10px] flex-wrap`}
+                className={`${menu.isLogin !== undefined && menu.isLogin !== isLogin ? "hidden" : "inline-flex"} gap-x-[8px] items-center relative ${hasChildren ? "group/sub-1" : ""} lg:p-0 p-[10px] flex-wrap`} 
               >
                 <Link href={menu.link} className="font-[600] text-[16px] text-white">
                   {menu.name}
