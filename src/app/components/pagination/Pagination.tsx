@@ -34,7 +34,7 @@ export const Pagination = (props: {
         <div className="mt-[30px]">
           <select
             onChange={handlePagination}
-            defaultValue={page}
+            value={page}
             className="bg-white border-[1px] border-[#DEDEDE] rounded-[8px] py-[12px] px-[18px] font-[400] text-[16px] text-[#414042]"
           >
             {Array(pagination.totalPage).fill("").map((item, index) => (

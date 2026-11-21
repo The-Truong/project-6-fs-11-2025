@@ -13,6 +13,7 @@ export const JobEditForm = (props: {
   const editorRef = useRef<any>(null);
   const [isValid, setIsValid] = useState(false);
   const [images, setImages] = useState<any>([]);
+  const [jobDetail, setJobDetail] = useState<any>(null);
   
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/detail/${id}`, {
@@ -24,48 +25,60 @@ export const JobEditForm = (props: {
           toast.error(data.message);
         }
         if(data.code == "success"){
-          console.log(data)
+          setJobDetail(data.jobDetail);
         }
       })
   },[id])
 
   useEffect(() => {
-    // validate dữ liệu
-    const validator = new JustValidate('#jobEditForm');
+    if(jobDetail) {
+      // hiển thị ảnh mặc định
+      if(jobDetail.images && jobDetail.images.length > 0){
+        const imagesDefault = jobDetail.images.map((item: string) => {
+          return {
+            source: item
+          }
+        });
+        setImages(imagesDefault);
+      }
 
-    validator
-      .addField('#title', [
-        {
-          rule: 'required',
-          errorMessage: 'Vui lòng nhập tên công việc!',
-        },
-        {
-          rule: 'maxLength',
-          value: 500,
-          errorMessage: 'Tên công việc không được vượt quá 500 ký tự!',
-        },
-      ])
-      .addField('#salaryMin', [
-        {
-          rule: 'minNumber',
-          value: 0,
-          errorMessage: 'Vui lòng nhập mức lương tối thiểu hợp lệ!',
-        },
-      ])
-      .addField('#salaryMax', [
-        {
-          rule: 'minNumber',
-          value: 0,
-          errorMessage: 'Vui lòng nhập mức lương tối đa hợp lệ!',
-        },
-      ])
-      .onFail(() => {
-        setIsValid(false);
-      })
-      .onSuccess(() => {
-        setIsValid(true);
-      })
-  },[])
+      // validate dữ liệu
+      const validator = new JustValidate('#jobEditForm');
+
+      validator
+        .addField('#title', [
+          {
+            rule: 'required',
+            errorMessage: 'Vui lòng nhập tên công việc!',
+          },
+          {
+            rule: 'maxLength',
+            value: 500,
+            errorMessage: 'Tên công việc không được vượt quá 500 ký tự!',
+          },
+        ])
+        .addField('#salaryMin', [
+          {
+            rule: 'minNumber',
+            value: 0,
+            errorMessage: 'Vui lòng nhập mức lương tối thiểu hợp lệ!',
+          },
+        ])
+        .addField('#salaryMax', [
+          {
+            rule: 'minNumber',
+            value: 0,
+            errorMessage: 'Vui lòng nhập mức lương tối đa hợp lệ!',
+          },
+        ])
+        .onFail(() => {
+          setIsValid(false);
+        })
+        .onSuccess(() => {
+          setIsValid(true);
+        })
+    }
+  },[jobDetail])
 
   const handleSubmit = (event: any) => {
     event.preventDefault(); // ngăn chặn hành vi load lại trang
@@ -101,153 +114,158 @@ export const JobEditForm = (props: {
         formData.append("images", item.file);
       }
 
-      // fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/create`, {
-      //   method: "POST",
-      //   body: formData,
-      //   credentials: "include"
-      // })
-      // .then(res => res.json())
-      // .then(data => {
-      //   if(data.code == "error"){
-      //     toast.error(data.message);
-      //   }
-      //   if(data.code == "success"){
-      //     toast.success(data.message);
-      //     // xóa dữ liệu trong form
-      //     event.target.reset();
-      //     setImages([]);
-      //   }
-      // })
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/edit/${id}`, {
+        method: "PATCH",
+        body: formData,
+        credentials: "include"
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+        }
+      })
     }
   }
 
   return (
     <>
-      <form
-        id="jobEditForm"
-        onSubmit={handleSubmit}
-        className="grid sm:grid-cols-2 gap-y-[15px] gap-x-[20px]"
-      >
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="title"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Tên công việc *
-          </label>
-          <input
-            type="text"
-            id="title"
-            name="title"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          />
-        </div>
-        <div className="">
-          <label
-            htmlFor="salaryMin"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Mức lương tối thiểu ($)
-          </label>
-          <input
-            type="number"
-            id="salaryMin"
-            name="salaryMin"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          />
-        </div>
-        <div className="">
-          <label
-            htmlFor="salaryMax"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Mức lương tối đa ($)
-          </label>
-          <input
-            type="number"
-            id="salaryMax"
-            name="salaryMax"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          />
-        </div>
-        <div className="">
-          <label
-            htmlFor="position"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Cấp bậc
-          </label>
-          <select
-            name="position"
-            id="position"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          >
-            {positionList.map((item, index) => (
-              <option value={item.value} key={index}>{item.label}</option>
-            ))}
-          </select>
-        </div>
-        <div className="">
-          <label
-            htmlFor="workingForm"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Hình thức làm việc
-          </label>
-          <select
-            name="workingForm"
-            id="workingForm"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          >
-            {workingFormList.map((item, index) => (
-              <option value={item.value} key={index}>{item.label}</option>
-            ))}
-          </select>
-        </div>
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="technologys"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Các công nghệ
-          </label>
-          <input
-            type="text"
-            id="technologys"
-            name="technologys"
-            className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="fileImage"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Danh sách ảnh
-          </label>
-          <UploadFilePond 
-            files={images} 
-            setFiles={setImages} 
-            name="images" 
-            allowMultiple={true}
-            maxFiles={3}
-            className="upload-multi"
-            allowReorder={true}
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="description"
-            className="font-[500] text-[14px] text-black block mb-[5px]"
-          >
-            Mô tả chi tiết
-          </label>
-          <EditorMCE editorRef={editorRef} id="description" />
-        </div>
-        <button className="bg-[#0088FF] rounded-[4px] inline-flex items-center justify-center font-[700] text-[16px] text-white h-[48px] justify-self-start px-[20px] cursor-pointer">
-          Cập nhật
-        </button>
-      </form>
+      {jobDetail && (<>
+        <form
+          id="jobEditForm"
+          onSubmit={handleSubmit}
+          className="grid sm:grid-cols-2 gap-y-[15px] gap-x-[20px]"
+        >
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="title"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Tên công việc *
+            </label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              defaultValue={jobDetail.title}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            />
+          </div>
+          <div className="">
+            <label
+              htmlFor="salaryMin"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Mức lương tối thiểu ($)
+            </label>
+            <input
+              type="number"
+              id="salaryMin"
+              name="salaryMin"
+              defaultValue={jobDetail.salaryMin}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            />
+          </div>
+          <div className="">
+            <label
+              htmlFor="salaryMax"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Mức lương tối đa ($)
+            </label>
+            <input
+              type="number"
+              id="salaryMax"
+              name="salaryMax"
+              defaultValue={jobDetail.salaryMax}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            />
+          </div>
+          <div className="">
+            <label
+              htmlFor="position"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Cấp bậc
+            </label>
+            <select
+              name="position"
+              id="position"
+              defaultValue={jobDetail.position}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            >
+              {positionList.map((item, index) => (
+                <option value={item.value} key={index}>{item.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="">
+            <label
+              htmlFor="workingForm"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Hình thức làm việc
+            </label>
+            <select
+              name="workingForm"
+              id="workingForm"
+              defaultValue={jobDetail.workingForm}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            >
+              {workingFormList.map((item, index) => (
+                <option value={item.value} key={index}>{item.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="technologys"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Các công nghệ
+            </label>
+            <input
+              type="text"
+              id="technologys"
+              name="technologys"
+              defaultValue={jobDetail.technologys.join(", ")}
+              className="w-full h-[46px] px-[20px] bg-white border-[1px] border-[#DEDEDE] rounded-[4px] font-[500] text-[14px] text-black"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="fileImage"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Danh sách ảnh
+            </label>
+            <UploadFilePond 
+              files={images} 
+              setFiles={setImages} 
+              name="images" 
+              allowMultiple={true}
+              maxFiles={3}
+              className="upload-multi"
+              allowReorder={true}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="description"
+              className="font-[500] text-[14px] text-black block mb-[5px]"
+            >
+              Mô tả chi tiết
+            </label>
+            <EditorMCE editorRef={editorRef} id="description" value={jobDetail.description}/>
+          </div>
+          <button className="bg-[#0088FF] rounded-[4px] inline-flex items-center justify-center font-[700] text-[16px] text-white h-[48px] justify-self-start px-[20px] cursor-pointer">
+            Cập nhật
+          </button>
+        </form>
+      </>)}
     </>
   )
 }

@@ -30,7 +30,7 @@ function JobManagerContent() {
         }
       })
   }, [page])
-
+  
   return (
     <div className="py-[60px]">
       <div className="contain">
