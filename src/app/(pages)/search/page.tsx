@@ -2,25 +2,47 @@
 import { CardJob } from "@/app/components/card/CardJob";
 import { Section1 } from "@/app/components/section/Section1";
 import { positionList, workingFormList } from "@/config/variable";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
 function JobSearchContent() {
   const [jobList, setJobList] = useState<any>([]);
   const params = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
   const language = params.get("language") || '';
   const city = params.get("city") || '';
   const company = params.get("company") || '';
   const keyword = params.get("keyword") || '';
+  const position = params.get("position") || '';
+
   useEffect(() => {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}`)
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}&position=${position}`)
       .then(res => res.json())
       .then(data => {
         if(data.code == "success") {
           setJobList(data.jobs);
         }
       })
-  }, [language, city, company, keyword])
+  }, [language, city, company, keyword, position])
+
+  const handleFilter = (event: any, name: string) => {
+    const value = event.target.value;
+    
+    const current = new URLSearchParams(Array.from(params.entries()));
+
+    if (!value) {
+      current.delete(name);
+    } else {
+      current.set(name, value);
+    }
+
+    const search = current.toString();
+    const query = search ? `?${search}` : '';
+
+    // Điều hướng đến URL mới
+    router.push(`${pathname}${query}`);
+  }
 
   return (
     <>
@@ -39,8 +61,8 @@ function JobSearchContent() {
           </h2>
           <div className="filter rounded-[8px] py-[10px] px-[20px] flex items-center flex-wrap gap-[12px] mb-[30px]">
             <select
-              name=""
-              id=""
+              onChange={(event) => handleFilter(event, "position")}
+              defaultValue={position}
               className="font-[400] text-[16px] text-[#414042] py-[8px] px-[18px] border-[1px] border-[#DEDEDE] rounded-[20px]"
             >
               <option value="">Cấp bậc</option>
