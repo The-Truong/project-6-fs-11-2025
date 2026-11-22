@@ -25,7 +25,7 @@ export const Section1 = () => {
                 className="h-[56px] w-full font-[500] text-[16px] text-[#121212]">
                 <option value="">Tất cả tỉnh thành</option>
                 <option value="Hà Nội">Hà Nội</option>
-                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
                 <option value="Đà Nẵng">Đà Nẵng</option>
               </select>
             </div>
