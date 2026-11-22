@@ -15,16 +15,16 @@ function JobSearchContent() {
   const company = params.get("company") || '';
   const keyword = params.get("keyword") || '';
   const position = params.get("position") || '';
-
+  const workingForm = params.get("workingForm") || '';
   useEffect(() => {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}&position=${position}`)
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}`)
       .then(res => res.json())
       .then(data => {
         if(data.code == "success") {
           setJobList(data.jobs);
         }
       })
-  }, [language, city, company, keyword, position])
+  }, [language, city, company, keyword, position, workingForm]);
 
   const handleFilter = (event: any, name: string) => {
     const value = event.target.value;
@@ -71,8 +71,8 @@ function JobSearchContent() {
               ))}
             </select>
             <select
-              name=""
-              id=""
+              onChange={(event) => handleFilter(event, "workingForm")}
+              defaultValue={workingForm}
               className="font-[400] text-[16px] text-[#414042] py-[8px] px-[18px] border-[1px] border-[#DEDEDE] rounded-[20px]"
             >
               <option value="">Hình thức làm việc</option>
