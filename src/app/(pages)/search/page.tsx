@@ -1,7 +1,24 @@
+"use client"
 import { CardJob } from "@/app/components/card/CardJob";
 import { Section1 } from "@/app/components/section/Section1";
+import { positionList, workingFormList } from "@/config/variable";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 
-export default function Page () {
+function JobSearchContent() {
+  const [jobList, setJobList] = useState<any>([]);
+  const params = useSearchParams();
+  const language = params.get("language") || '';
+  useEffect(() => {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}`)
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "success") {
+          setJobList(data.jobs);
+        }
+      })
+  }, [language])
+
   return (
     <>
       {/* section 1 */}
@@ -12,7 +29,10 @@ export default function Page () {
       <div className="py-[60px]">
         <div className="contain">
           <h2 className="font-[700] text-[28px] text-[#121212] mb-[30px]">
-            76 việc làm <span className="text-[#0088FF]">reactjs</span>
+            {jobList.length} việc làm{" "}
+            <span className="text-[#0088FF]">
+              {language}
+            </span>
           </h2>
           <div className="filter rounded-[8px] py-[10px] px-[20px] flex items-center flex-wrap gap-[12px] mb-[30px]">
             <select
@@ -21,12 +41,9 @@ export default function Page () {
               className="font-[400] text-[16px] text-[#414042] py-[8px] px-[18px] border-[1px] border-[#DEDEDE] rounded-[20px]"
             >
               <option value="">Cấp bậc</option>
-              <option value="">Intern</option>
-              <option value="">Fresher</option>
-              <option value="">Junior</option>
-              <option value="">Middle</option>
-              <option value="">Senior</option>
-              <option value="">Manager</option>
+              {positionList.map((item, index) => (
+                <option value={item.value} key={index}>{item.label}</option>
+              ))}
             </select>
             <select
               name=""
@@ -34,13 +51,15 @@ export default function Page () {
               className="font-[400] text-[16px] text-[#414042] py-[8px] px-[18px] border-[1px] border-[#DEDEDE] rounded-[20px]"
             >
               <option value="">Hình thức làm việc</option>
-              <option value="">Tại văn phòng</option>
-              <option value="">Làm từ xa</option>
-              <option value="">Linh hoạt</option>
+              {workingFormList.map((item, index) => (
+                <option value={item.value} key={index}>{item.label}</option>
+              ))}
             </select>
           </div>
           <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
-            <CardJob />
+            {jobList.map((item: any) => (
+              <CardJob key={item.id} item={item}/>
+            ))}
           </div>
           <div className="mt-[30px]">
             <select
@@ -57,5 +76,13 @@ export default function Page () {
       </div>
       {/* end section 3 */}
     </>
+  )
+}
+
+export default function Page () {
+  return (
+    <Suspense>
+      <JobSearchContent />
+    </Suspense>
   )
 };
