@@ -11,15 +11,16 @@ function JobSearchContent() {
   const language = params.get("language") || '';
   const city = params.get("city") || '';
   const company = params.get("company") || '';
+  const keyword = params.get("keyword") || '';
   useEffect(() => {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}`)
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}`)
       .then(res => res.json())
       .then(data => {
         if(data.code == "success") {
           setJobList(data.jobs);
         }
       })
-  }, [language, city, company])
+  }, [language, city, company, keyword])
 
   return (
     <>
@@ -33,7 +34,7 @@ function JobSearchContent() {
           <h2 className="font-[700] text-[28px] text-[#121212] mb-[30px]">
             {jobList.length} việc làm{" "}
             <span className="text-[#0088FF]">
-              {language} {city} {company}
+              {language} {city} {company} {keyword}
             </span>
           </h2>
           <div className="filter rounded-[8px] py-[10px] px-[20px] flex items-center flex-wrap gap-[12px] mb-[30px]">
