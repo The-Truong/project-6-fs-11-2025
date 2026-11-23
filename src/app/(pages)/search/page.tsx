@@ -1,5 +1,6 @@
 "use client"
 import { CardJob } from "@/app/components/card/CardJob";
+import { Pagination } from "@/app/components/pagination/Pagination";
 import { Section1 } from "@/app/components/section/Section1";
 import { positionList, workingFormList } from "@/config/variable";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -7,6 +8,7 @@ import { Suspense, useEffect, useState } from "react";
 
 function JobSearchContent() {
   const [jobList, setJobList] = useState<any>([]);
+  const [pagination, setPagination] = useState<any>(null);
   const params = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -16,15 +18,18 @@ function JobSearchContent() {
   const keyword = params.get("keyword") || '';
   const position = params.get("position") || '';
   const workingForm = params.get("workingForm") || '';
+  const page = params.get('page') || '1';
+
   useEffect(() => {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}`)
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}&page=${page}`)
       .then(res => res.json())
       .then(data => {
         if(data.code == "success") {
           setJobList(data.jobs);
+          setPagination(data.pagination);
         }
       })
-  }, [language, city, company, keyword, position, workingForm]);
+  }, [language, city, company, keyword, position, workingForm, page]);
 
   const handleFilter = (event: any, name: string) => {
     const value = event.target.value;
@@ -54,7 +59,7 @@ function JobSearchContent() {
       <div className="py-[60px]">
         <div className="contain">
           <h2 className="font-[700] text-[28px] text-[#121212] mb-[30px]">
-            {jobList.length} việc làm{" "}
+            {pagination ? pagination.totalRecord : 0} việc làm{" "}
             <span className="text-[#0088FF]">
               {language} {city} {company} {keyword}
             </span>
@@ -86,17 +91,7 @@ function JobSearchContent() {
               <CardJob key={item.id} item={item}/>
             ))}
           </div>
-          <div className="mt-[30px]">
-            <select
-              name=""
-              id=""
-              className="bg-white border-[1px] border-[#DEDEDE] rounded-[8px] py-[12px] px-[18px] font-[400] text-[16px] text-[#414042]"
-            >
-              <option value="">Trang 1</option>
-              <option value="">Trang 2</option>
-              <option value="">Trang 3</option>
-            </select>
-          </div>
+          <Pagination pagination={pagination} page={page} />
         </div>
       </div>
       {/* end section 3 */}
