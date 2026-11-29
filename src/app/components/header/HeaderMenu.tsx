@@ -35,7 +35,7 @@ export const HeaderMenu = (props: {
     },
     {
       name: "Top Công Ty IT",
-      link: "#",
+      link: "/company/list",
       children: [
         { name: "FPT Software", link: "/search?company=FPT Software" },
         { name: "Techcombank", link: "/search?company=Techcombank" },
