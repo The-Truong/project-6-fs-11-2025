@@ -43,27 +43,27 @@ export default function Page () {
             let html = ``;
             if(value.length < 8){
               html += `
-                <div>Mật khẩu cần tối thiểu 8 ký tự!<div>
+                <div>Mật khẩu cần tối thiểu 8 ký tự!</div>
               `
             }
             if(!/[A-Z]/.test(value)){
               html += `
-                <div>Mật khẩu cần tối thiểu 1 chữ cái viết hoa!<div>
+                <div>Mật khẩu cần tối thiểu 1 chữ cái viết hoa!</div>
               `
             }
             if(!/[a-z]/.test(value)){
               html += `
-                <div>Mật khẩu cần tối thiểu 1 chữ cái viết thường!<div>
+                <div>Mật khẩu cần tối thiểu 1 chữ cái viết thường!</div>
               `
             }
             if(!/[0-9]/.test(value)){
               html += `
-                <div>Mật khẩu cần tối thiểu 1 chữ số!<div>
+                <div>Mật khẩu cần tối thiểu 1 chữ số!</div>
               `
             }
             if(!/[!@#$%^&*(),.?":{}|<>]/.test(value)){
               html += `
-                <div>Mật khẩu cần tối thiểu 1 ký tự đặc biệt!<div>
+                <div>Mật khẩu cần tối thiểu 1 ký tự đặc biệt!</div>
               `
             }
             return html;
@@ -105,6 +105,9 @@ export default function Page () {
             console.log("error: ", error);
           })
       })
+    return () => {
+      validator.destroy();
+    };
   },[])
 
   return (
