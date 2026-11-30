@@ -88,7 +88,7 @@ function CvManagerContent () {
                       </div>
                       <div className="flex items-center justify-center flex-wrap gap-[8px]">
                         <Link
-                          href="#"
+                          href={`/company-manage/cv/detail/${item.id}`}
                           className="inline-block font-[400] text-[14px] text-white bg-[#0088FF] py-[8px] px-[20px] rounded-[4px]"
                         >
                           Xem

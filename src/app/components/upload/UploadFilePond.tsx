@@ -19,7 +19,7 @@ interface UploadFilePondProps {
   maxFiles?: number | null; // Thêm prop maxFiles
   className?: string;
   allowReorder?: boolean;
-  require: boolean;
+  require?: boolean;
 }
 
 export const UploadFilePond = (props : UploadFilePondProps) => {
