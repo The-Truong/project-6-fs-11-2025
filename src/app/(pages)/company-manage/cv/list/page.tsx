@@ -50,6 +50,29 @@ function CvManagerContent () {
     }
   }
 
+  const handleChangeStatus = (id: string, status: string) => {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/cv/change-status/${id}`, {
+        method: "PATCH",
+        credentials: "include", // gửi kèm cookie
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          status: status
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+          setCount(count + 1);
+        }
+      })
+  }
+
   return (
     <>
       {cvList && (<>
@@ -106,7 +129,7 @@ function CvManagerContent () {
                         <FaCircleCheck className="text-[16px]" />
                         {status?.label}
                       </div>
-                      <div className="flex items-center justify-center flex-wrap gap-[8px]">
+                      <div className="flex items-center justify-center flex-wrap gap-[8px] cursor-pointer">
                         <Link
                           href={`/company-manage/cv/detail/${item.id}`}
                           className="inline-block font-[400] text-[14px] text-white bg-[#0088FF] py-[8px] px-[20px] rounded-[4px]"
@@ -114,24 +137,24 @@ function CvManagerContent () {
                           Xem
                         </Link>
                         {status?.value !== "approved" && (
-                          <Link
-                            href="#"
-                            className="inline-block font-[400] text-[14px] text-black bg-[#9FDB7C] py-[8px] px-[20px] rounded-[4px]"
+                          <button
+                            onClick={() => handleChangeStatus(item.id, "approved")}
+                            className="inline-block font-[400] text-[14px] text-black bg-[#9FDB7C] py-[8px] px-[20px] rounded-[4px] cursor-pointer"
                           >
                             Duyệt
-                          </Link>
+                          </button>
                         )}
                         {status?.value !== "rejected" && (
-                          <Link
-                            href="#"
-                            className="inline-block font-[400] text-[14px] text-white bg-[#FF5100] py-[8px] px-[20px] rounded-[4px]"
+                          <button
+                            onClick={() => handleChangeStatus(item.id, "rejected")}
+                            className="inline-block font-[400] text-[14px] text-white bg-[#FF5100] py-[8px] px-[20px] rounded-[4px] cursor-pointer"
                           >
                             Từ chối
-                          </Link>
+                          </button>
                         )}
                         <button
                           onClick={() => handleDelete(item.id)}
-                          className="inline-block font-[400] text-[14px] text-white bg-[#FF0000] py-[8px] px-[20px] rounded-[4px]"
+                          className="inline-block font-[400] text-[14px] text-white bg-[#FF0000] py-[8px] px-[20px] rounded-[4px] cursor-pointer"
                         >
                           Xóa
                         </button>
