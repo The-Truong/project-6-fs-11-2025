@@ -30,6 +30,26 @@ function CvManagerContent () {
       })
   }, [page, count])
   
+  const handleDelete = (id: string) => {
+    const isConfirm = confirm("Bạn có chắc chắn muốn xóa CV này không?");
+    if(isConfirm) {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/cv/delete/${id}`, {
+        method: "DELETE",
+        credentials: "include" // gửi kèm cookie
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code == "error"){
+          toast.error(data.message);
+        }
+        if(data.code == "success"){
+          toast.success(data.message);
+          setCount(count + 1);
+        }
+      })
+    }
+  }
+
   return (
     <>
       {cvList && (<>
@@ -109,12 +129,12 @@ function CvManagerContent () {
                             Từ chối
                           </Link>
                         )}
-                        <Link
-                          href="#"
+                        <button
+                          onClick={() => handleDelete(item.id)}
                           className="inline-block font-[400] text-[14px] text-white bg-[#FF0000] py-[8px] px-[20px] rounded-[4px]"
                         >
                           Xóa
-                        </Link>
+                        </button>
                       </div>
                     </div>
                   </div>
